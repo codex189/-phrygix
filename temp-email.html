@@ -236,6 +236,73 @@ button,a,input{touch-action:manipulation}
       else if (!silent) notify(`Could not refresh: ${e.message}`);
     } finally { polling = false; }
   }
+  // Convert HTML email to readable text without inserting email markup into the page.
+  function looksLikeEmailHtml(value) {
+    return typeof value === 'string' && /<\s*(?:!doctype\s+html\b|\/?(?:html|head|body|title|meta|link|style|script|table|thead|tbody|tr|td|th|div|p|span|a|br|hr|h[1-6]|ul|ol|li|strong|b|em|i|img|font|center|pre|blockquote|section|article|header|footer|form|iframe|svg|object|embed|template)\b[^>]*>)/i.test(value);
+  }
+
+  function emailHtmlToText(html) {
+    // The template's document fragment is inert. Never attach it to the page.
+    const template = document.createElement('template');
+    template.innerHTML = html;
+    const root = template.content;
+    root.querySelectorAll('head, title, style, script, link, meta, base, noscript, iframe, frame, object, embed, svg, math, template, form, input, button, select, textarea, audio, video, source, picture, img, canvas').forEach(el => el.remove());
+    root.querySelectorAll('[hidden], [aria-hidden="true"], [style]').forEach(el => {
+      const style = el.style;
+      if (el.hasAttribute('hidden') || el.getAttribute('aria-hidden') === 'true' ||
+          (style && (style.display === 'none' || style.visibility === 'hidden' || style.visibility === 'collapse' || style.getPropertyValue('mso-hide').trim() === 'all'))) {
+        el.remove();
+      }
+    });
+    const lines = [];
+    const blocks = new Set(['ADDRESS','ARTICLE','ASIDE','BLOCKQUOTE','CAPTION','CENTER','DD','DIV','DL','DT','FOOTER','H1','H2','H3','H4','H5','H6','HEADER','HR','LI','MAIN','OL','P','PRE','SECTION','TABLE','TBODY','TFOOT','THEAD','TR','UL']);
+    // Iterative traversal avoids overflowing the stack on deeply nested emails.
+    const stack = Array.from(root.childNodes).reverse().map(node => ({ node, end: false }));
+    while (stack.length) {
+      const { node, end } = stack.pop();
+      if (node.nodeType === Node.TEXT_NODE) {
+        lines.push(node.nodeValue.replace(/[\t\r\n\f ]+/g, ' '));
+        continue;
+      }
+      if (node.nodeType !== Node.ELEMENT_NODE) continue;
+      const tag = node.tagName;
+      if (end) {
+        if (blocks.has(tag)) lines.push('\n');
+        else if (tag === 'TD' || tag === 'TH') lines.push(' ');
+        continue;
+      }
+      if (tag === 'BR') { lines.push('\n'); continue; }
+      if (blocks.has(tag)) lines.push('\n');
+      if (tag === 'LI') lines.push('• ');
+      stack.push({ node, end: true });
+      for (let i = node.childNodes.length - 1; i >= 0; i--) {
+        stack.push({ node: node.childNodes[i], end: false });
+      }
+    }
+    return lines.join('')
+      .replace(/\u00a0/g, ' ')
+      .replace(/[\u200b\ufeff]/g, '')
+      .replace(/[^\S\n]+/g, ' ')
+      .replace(/ *\n */g, '\n')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+  }
+
+  function readableEmailBody(message) {
+    message = message || {};
+    const firstString = (...values) => values.find(value => typeof value === 'string' && value.trim()) || '';
+    const plain = firstString(message.body_text, message.textBody, message.text_body, message.text);
+    const html = firstString(message.body_html, message.htmlBody, message.html_body, message.html);
+    if (plain && !looksLikeEmailHtml(plain)) return plain;
+    for (const source of [html, plain]) {
+      if (source) {
+        const readable = emailHtmlToText(source);
+        if (readable) return readable;
+      }
+    }
+    return '(No readable message content)';
+  }
+
   async function openMessage(id) {
     try {
       const data = await api('/api/messages/' + encodeURIComponent(id));
@@ -243,8 +310,8 @@ button,a,input{touch-action:manipulation}
       els.modalSubject.textContent = m.subject || '(No subject)';
       els.modalFrom.textContent = m.sender || 'Unknown sender';
       els.modalDate.textContent = new Date(m.received_at * 1000).toLocaleString();
-      // Show parsed message as plain text; never inject untrusted email HTML.
-      els.modalBody.textContent = m.body_text || '(Empty message)';
+      // Only text enters the live DOM; no email scripts, images or links are loaded.
+      els.modalBody.textContent = readableEmailBody(m);
       els.modal.classList.add('active');
     } catch (e) { notify(`Could not open message: ${e.message}`); }
   }
