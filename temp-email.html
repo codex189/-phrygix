@@ -66,22 +66,21 @@ button,a,input{touch-action:manipulation}
 }
 @media(max-width:360px){.brand{font-size:14px}.brand img{width:31px;height:31px}.navright .back{font-size:11px;padding:8px}.panel{padding:13px}.buttons{grid-template-columns:1fr}#generateBtn{grid-column:auto}}
 </style>
-</head>
+<style>
+.viewer-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.viewer-tabs button[aria-pressed=true]{border-color:var(--cyan);color:var(--cyan)}#safePreview{width:100%;height:420px;border:1px solid var(--line);border-radius:10px;background:#fff}#safePreview[hidden],#attachmentList[hidden],#modalBody[hidden]{display:none}.message-notes{font-size:12px;color:var(--muted);margin-top:14px;overflow-wrap:anywhere}.attachment-list{border-top:1px solid var(--line);margin-top:20px;padding-top:14px}.attachment-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.attachment-row span{flex:1;min-width:0;overflow-wrap:anywhere}.attachment-row small{display:block;color:var(--muted)}
+</style></head>
 <body>
 <header class="top"><div class="wrap nav"><a class="brand" href="/" aria-label="PHRYGIX home"><img src="/favicon.svg" width="45" height="45" alt=""><span>PHRYGIX</span></a><nav class="navright" aria-label="Navigation"><a href="/#tools">All tools</a><a class="back" href="/">← Back to home</a></nav></div></header>
 <main class="wrap">
 <section class="intro"><div class="eyebrow">01 / PHRYGIX TOOLKIT / MAIL</div><h1>Free Temporary Email Generator – <span>Temp Mail Without Signup.</span></h1><p>A disposable address for the moments you don't want to share your primary inbox. Generate, copy, and check messages in one place.</p></section>
 <div class="layout"><div class="maincol">
-<section class="ad-placement ad-banner" aria-label="Banner advertisement"><span class="ad-label">Advertisement</span><div class="ad-banner-unit"><script>atOptions = {'key':'2a7cb2a42446ecdfa3b5954762a37347','format':'iframe','height':50,'width':320,'params':{}};</script><script src="https://bauval.org/22/2a7cb2a42446ecdfa3b5954762a37347"></script></div></section>
 <section class="panel email-box" aria-labelledby="address-heading"><div class="panelhead"><h2 id="address-heading">Your disposable address</h2><span class="status"><span class="dot"></span> MAIL TOOL</span></div><label class="label" for="emailAddress">GENERATED ADDRESS</label><div class="address email-display"><input type="text" id="emailAddress" readonly placeholder="Awaiting generation…" autocomplete="off" spellcheck="false"><button id="copyBtn" class="iconbtn" aria-label="Copy email address" title="Copy email address" disabled>⧉</button></div><div class="buttons actions"><button id="generateBtn" class="btn primary"><span class="btn-glitch-text">Generate address ↗</span></button><button id="refreshBtn" class="btn secondary" disabled>↻ Refresh inbox</button><button id="deleteBtn" class="btn danger" disabled>× Terminate</button></div><p class="helper" id="serviceHint">Your temporary email address will remain active for 60 minutes. All messages will expire with your inbox.</p><div id="inboxCountdown" class="countdown" role="timer" aria-label="Time remaining for temporary inbox" hidden><span class="countdown-label">INBOX TIME REMAINING</span><strong id="inboxTime" class="countdown-time">60:00</strong></div><p id="cooldownNote" class="cooldown-note" hidden></p><div id="limitAlert" class="limit-alert" role="alert" hidden></div></section>
 <!-- Adsterra Social Bar is a floating unit, not an inline slot. -->
 <section class="panel inbox" aria-labelledby="inbox-heading"><div class="panelhead inbox-header"><div class="inboxhead"><h2 id="inbox-heading">Inbox</h2><span id="messageCount" class="badge">0</span></div><span id="autoRefresh" class="auto-refresh"><span class="pulse-dot"></span> LIVE FEED</span></div><div id="messages" class="messages" aria-live="polite"><div class="empty-state"><div class="empty-glyph">>_</div><p>No messages yet.</p><p class="empty-hint">Generate an address to begin checking your inbox.</p></div></div></section>
 
-<section class="ad-placement" aria-label="Sponsored link below inbox"><span class="ad-label">Advertisement</span><p style="margin:8px 0"><a class="ad-smartlink" href="https://www.profitableratecpmnetwork.com/m434ze9n5m?key=1495257027728b7c30030933c3e85ec7" target="_blank" rel="noopener noreferrer sponsored nofollow">Visit sponsored offers ↗</a></p></section>
 </div><aside class="side"><section class="panel"><div class="mono">HOW IT WORKS</div><h3>Disposable by design.</h3><ol><li>Generate a temporary address.</li><li>Copy it into a site or form where temporary email is accepted.</li><li>Return here to check incoming messages.</li><li>Terminate the inbox when you're finished.</li></ol></section><section class="panel limits-panel" aria-labelledby="limits-heading"><div class="mono">USAGE POLICY</div><div class="limits-title"><span class="limits-icon" aria-hidden="true">⚠</span><h3 id="limits-heading">Limits &amp; safety</h3></div><ul class="limits-list"><li><span>Inbox lifetime</span><strong>60 minutes</strong></li><li><span>New addresses</span><strong>5 per minute*</strong></li><li><span>Received messages</span><strong>100 per inbox</strong></li><li><span>Email size</span><strong>512 KB maximum</strong></li><li><span>Expired mail</span><strong>Deleted automatically</strong></li></ul><p class="limits-note">*Generation limits are approximate and may be shared by visitors using the same network. Excessive requests may be temporarily blocked.</p><div class="small-note">Do not use temporary addresses for banking, password recovery, sensitive information, or accounts you need long-term. Messages and addresses expire; delivery is not guaranteed. Do not use this service for spam, harassment, fraud, or other unlawful activity.</div></section><section class="panel"><div class="infobox"><div class="shield">◇</div><div><strong>Keep your primary inbox private</strong><p>Temporary email is for low-risk uses, not financial accounts, password recovery, or sensitive communications.</p></div></div><div class="small-note">PHRYGIX receives messages through its active mail service. Temporary inboxes are not permanent storage; save anything important before expiration.</div></section></aside></div>
 
-<section class="ad-placement ad-native" aria-label="Sponsored recommendations"><span class="ad-label">Advertisement</span><div id="container-3e68b0dd9968ac7126c5c2d4fbc556af"></div></section>
-<script async="async" data-cfasync="false" src="https://pl31922816.profitableratecpmnetwork.com/3e68b0dd9968ac7126c5c2d4fbc556af/invoke.js"></script>
+
 <section class="seo-content" aria-label="Temporary email guide">
   <h2>Temporary Email Address for Verification &amp; OTP</h2>
   <p>Use a short-lived email address to receive ordinary sign-up confirmations and one-time email codes when the sending service accepts disposable addresses. Delivery is not guaranteed, and some services block temporary inboxes. Never use this inbox for financial accounts, account recovery, or sensitive information.</p>
@@ -101,7 +100,7 @@ button,a,input{touch-action:manipulation}
 </main>
 <footer class="wrap footer"><span>© <span id="year"></span> PHRYGIX · TEMPORARY EMAIL</span><span><a href="/">HOME</a> / PRIVACY TOOLS</span></footer>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalSubject"><div class="modal-content"><div class="modal-header"><div><div class="mono">MESSAGE VIEWER</div><h3 id="modalSubject">Message</h3></div><button id="closeModal" class="close-btn" aria-label="Close message">×</button></div><div class="modal-body"><div class="message-meta"><p><span class="meta-key">FROM</span><span id="modalFrom" class="meta-val"></span></p><p><span class="meta-key">DATE</span><span id="modalDate" class="meta-val"></span></p></div><div id="modalBody" class="message-content"></div></div></div></div>
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalSubject"><div class="modal-content"><div class="modal-header"><div><div class="mono">MESSAGE VIEWER</div><h3 id="modalSubject">Message</h3></div><button id="closeModal" class="close-btn" aria-label="Close message">×</button></div><div class="modal-body"><div class="message-meta"><p><span class="meta-key">FROM</span><span id="modalFrom" class="meta-val"></span></p><p><span class="meta-key">DATE</span><span id="modalDate" class="meta-val"></span></p></div><div class="viewer-tabs" role="group" aria-label="Email format"><button type="button" class="btn" id="plainView" aria-pressed="true">Plain text</button><button type="button" class="btn" id="formattedView" aria-pressed="false" disabled>Formatted</button></div><div id="modalBody" class="message-content"></div><iframe id="safePreview" title="Isolated formatted email" sandbox="" referrerpolicy="no-referrer" hidden></iframe><div id="messageNotes" class="message-notes"></div><section id="attachmentList" class="attachment-list" hidden aria-label="Attachments"></section></div></div></div>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 <script>
 (() => {
@@ -109,7 +108,7 @@ button,a,input{touch-action:manipulation}
   const API = 'https://api.phrygix.xyz';
   const STORE = 'phrygix_temp_inbox_v1';
   const $ = id => document.getElementById(id);
-  const els = Object.fromEntries(['emailAddress','copyBtn','generateBtn','refreshBtn','deleteBtn','serviceHint','limitAlert','inboxCountdown','inboxTime','cooldownNote','messageCount','messages','toast','modal','modalSubject','modalFrom','modalDate','modalBody','closeModal'].map(id => [id, $(id)]));
+  const els = Object.fromEntries(['emailAddress','copyBtn','generateBtn','refreshBtn','deleteBtn','serviceHint','limitAlert','inboxCountdown','inboxTime','cooldownNote','messageCount','messages','toast','modal','modalSubject','modalFrom','modalDate','modalBody','closeModal','plainView','formattedView','safePreview','messageNotes','attachmentList'].map(id => [id, $(id)]));
   let inbox = null, busy = false, polling = false, toastTimer;
   const RATE_STORE = 'phrygix_inbox_generation_attempts_v1';
   const BLOCK_STORE = 'phrygix_inbox_generation_blocked_until_v1';
@@ -179,7 +178,7 @@ button,a,input{touch-action:manipulation}
     return data;
   }
   function forget() {
-    inbox = null; sessionStorage.removeItem(STORE);
+    close(); inbox = null; sessionStorage.removeItem(STORE);
     els.messageCount.textContent = '0';
     empty('No messages yet.', 'Generate an address to begin checking your inbox.');
     update();
@@ -195,7 +194,7 @@ button,a,input{touch-action:manipulation}
     try {
       // The old address remains valid until it expires unless explicitly terminated.
       const data = await api('/api/inboxes', { method: 'POST' });
-      inbox = { address: data.address, token: data.token, expires_at: data.expires_at };
+      close(); inbox = { address: data.address, token: data.token, expires_at: data.expires_at };
       sessionStorage.setItem(STORE, JSON.stringify(inbox));
       els.messageCount.textContent = '0';
       empty('No messages yet.', 'Send an email to the address above.');
@@ -303,17 +302,88 @@ button,a,input{touch-action:manipulation}
     return '(No readable message content)';
   }
 
+  // Rebuild only harmless structural tags. No email attributes, external URLs,
+  // CSS, scripts, forms, images, or interactive content enter the preview.
+  function safeEmailDocument(html) {
+    const template = document.createElement('template');
+    template.innerHTML = html.slice(0, 200000);
+    const allowed = new Set('P DIV SPAN H1 H2 H3 H4 H5 H6 BR HR B STRONG I EM U S SMALL BLOCKQUOTE PRE CODE UL OL LI TABLE THEAD TBODY TFOOT TR TH TD CAPTION CENTER'.split(' '));
+    const denied = new Set('HEAD TITLE SCRIPT STYLE LINK META BASE NOSCRIPT IFRAME FRAME OBJECT EMBED SVG MATH TEMPLATE FORM INPUT BUTTON SELECT TEXTAREA AUDIO VIDEO SOURCE PICTURE IMG CANVAS'.split(' '));
+    const output = document.createElement('div');
+    const stack = Array.from(template.content.childNodes).reverse().map(n => [n, output, 0]);
+    let count = 0;
+    while (stack.length && count++ < 18000) {
+      const [n, parent, depth] = stack.pop();
+      if (depth > 100) continue;
+      if (n.nodeType === Node.TEXT_NODE) { parent.append(document.createTextNode(n.nodeValue)); continue; }
+      if (n.nodeType !== Node.ELEMENT_NODE || n.namespaceURI !== 'http://www.w3.org/1999/xhtml') continue;
+      const tag = n.tagName;
+      if (denied.has(tag) || n.hasAttribute('hidden') || n.getAttribute('aria-hidden') === 'true' || /(?:display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse)|mso-hide\s*:\s*all)/i.test(n.getAttribute('style') || '')) continue;
+      let target = parent;
+      if (allowed.has(tag)) { target = document.createElement(tag.toLowerCase()); parent.append(target); }
+      for (let i = n.childNodes.length - 1; i >= 0; i--) stack.push([n.childNodes[i], target, depth + 1]);
+    }
+    return '<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><style>body{font:15px/1.65 system-ui,sans-serif;color:#17222e;background:#fff;padding:16px;overflow-wrap:anywhere}table{max-width:100%;border-collapse:collapse}th,td{padding:5px;border:1px solid #ddd}pre{white-space:pre-wrap}blockquote{border-left:3px solid #9cb0bd;padding-left:12px}h1,h2,h3{line-height:1.25}</style></head><body>' + output.innerHTML + '</body></html>';
+  }
+  let selectedHtml = '', viewerSequence = 0;
+  function firstBody(...values) { return values.find(v => typeof v === 'string' && v.trim()) || ''; }
+  function chooseView(formatted) {
+    const show = formatted && !!selectedHtml;
+    els.modalBody.hidden = show;
+    els.safePreview.hidden = !show;
+    els.plainView.setAttribute('aria-pressed', String(!show));
+    els.formattedView.setAttribute('aria-pressed', String(show));
+    if (show) els.safePreview.srcdoc = safeEmailDocument(selectedHtml);
+    else els.safePreview.removeAttribute('srcdoc');
+  }
+  els.plainView.addEventListener('click', () => chooseView(false));
+  els.formattedView.addEventListener('click', () => chooseView(true));
+  const permittedDownloads = new Set(['application/pdf','image/png','image/jpeg','image/gif','image/webp','text/plain','text/csv']);
+  function showAttachments(m, id) {
+    els.attachmentList.replaceChildren();
+    const items = Array.isArray(m.attachments) ? m.attachments.slice(0,30) : [];
+    els.attachmentList.hidden = !items.length;
+    if (!items.length) return;
+    const heading = document.createElement('strong'); heading.textContent = 'Attachments'; els.attachmentList.append(heading);
+    for (const item of items) {
+      const row = document.createElement('div'); row.className = 'attachment-row';
+      const label = document.createElement('span'); label.textContent = String(item.name || 'Attachment');
+      const meta = document.createElement('small'); meta.textContent = String(item.content_type || 'Unknown format') + ' · ' + (Number(item.size || 0)/1024).toFixed(1) + ' KB'; label.append(meta); row.append(label);
+      if (item.downloadable === true && permittedDownloads.has(item.content_type) && Number.isInteger(item.id)) {
+        const button = document.createElement('button'); button.type = 'button'; button.className = 'btn'; button.textContent = 'Download';
+        button.addEventListener('click', async () => {
+          if (!inbox?.token || !confirm('Only open attachments you trust. Download this file?')) return;
+          try {
+            const response = await fetch(API + '/api/messages/' + encodeURIComponent(id) + '/attachments/' + item.id, {headers:{Authorization:'Bearer '+inbox.token},cache:'no-store'});
+            if (!response.ok) throw new Error('Attachment unavailable');
+            const data = await response.arrayBuffer();
+            if (data.byteLength > 524288) throw new Error('Attachment exceeds size limit');
+            const url = URL.createObjectURL(new Blob([data],{type:'application/octet-stream'}));
+            const link = document.createElement('a'); link.href=url; link.download=String(item.name || 'attachment').replace(/[\/\\\x00-\x1f]/g,'_'); link.click(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+          } catch(e) { notify(e.message); }
+        }); row.append(button);
+      } else { const blocked = document.createElement('small'); blocked.textContent='Preview/download unavailable'; row.append(blocked); }
+      els.attachmentList.append(row);
+    }
+  }
   async function openMessage(id) {
+    const seq = ++viewerSequence, token = inbox?.token;
     try {
       const data = await api('/api/messages/' + encodeURIComponent(id));
-      const m = data.message;
+      if (seq !== viewerSequence || !inbox || inbox.token !== token) return;
+      const m = data.message || {};
       els.modalSubject.textContent = m.subject || '(No subject)';
-      els.modalFrom.textContent = m.sender || 'Unknown sender';
-      els.modalDate.textContent = new Date(m.received_at * 1000).toLocaleString();
-      // Only text enters the live DOM; no email scripts, images or links are loaded.
+      els.modalFrom.textContent = m.sender || m.from || 'Unknown sender';
+      els.modalDate.textContent = new Date(m.received_at ? m.received_at * 1000 : m.date || Date.now()).toLocaleString();
+      const plain = firstBody(m.body_text,m.textBody,m.text_body,m.text);
+      selectedHtml = firstBody(m.body_html,m.htmlBody,m.html_body,m.html) || (looksLikeEmailHtml(plain) ? plain : '');
       els.modalBody.textContent = readableEmailBody(m);
+      els.formattedView.disabled = !selectedHtml;
+      els.messageNotes.textContent = (Array.isArray(m.notes) ? m.notes.map(String).join(' ') + ' ' : '') + (selectedHtml ? 'Formatted view removes links, remote images, original styling and interactive content for safety.' : '');
+      showAttachments(m,id);
+      chooseView(false);
       els.modal.classList.add('active');
-    } catch (e) { notify(`Could not open message: ${e.message}`); }
+    } catch (e) { if (seq === viewerSequence) notify(`Could not open message: ${e.message}`); }
   }
   async function terminate() {
     if (!inbox || busy || !confirm('Permanently terminate this temporary inbox?')) return;
@@ -330,7 +400,7 @@ button,a,input{touch-action:manipulation}
     try { await navigator.clipboard.writeText(inbox.address); notify('Address copied'); }
     catch { els.emailAddress.select(); notify('Select and copy the address'); }
   });
-  const close = () => els.modal.classList.remove('active');
+  const close = () => { ++viewerSequence; selectedHtml=''; els.safePreview.removeAttribute('srcdoc'); els.modalBody.textContent=''; els.messageNotes.textContent=''; els.attachmentList.replaceChildren(); els.modal.classList.remove('active'); };
   els.closeModal.addEventListener('click', close);
   els.modal.addEventListener('click', e => { if (e.target === els.modal) close(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
@@ -347,6 +417,6 @@ button,a,input{touch-action:manipulation}
 </script>
 <nav aria-label="PHRYGIX information pages" style="display:flex;justify-content:center;flex-wrap:wrap;gap:20px;padding:22px;font:12px sans-serif;border-top:1px solid #253245;background:#090e16"><a href="/about" style="color:#7bdcda">About</a><a href="/faq" style="color:#7bdcda">FAQ</a><a href="/terms" style="color:#7bdcda">Terms &amp; Conditions</a></nav>
 <!-- Adsterra Social Bar: floating placement controlled by the ad provider. -->
-<script data-cfasync="false" src="https://bauval.org/14/274696ce23ff0b21915e81e39578adff"></script>
+
 </body>
 </html>
