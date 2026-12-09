@@ -1,0 +1,147 @@
+name: IndexNow Auto Submission
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  indexnow:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event.workflow_run.conclusion == 'success'
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout website
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Submit URLs to IndexNow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 <<'PY'
+          import json
+          import os
+          import subprocess
+          import urllib.request
+          import urllib.error
+          import xml.etree.ElementTree as ET
+          from urllib.parse import urlsplit
+
+          host = "phrygix.xyz"
+          key = "3f5e071281024d5fa537821b77f16ed8"
+          namespace = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+
+          def sitemap_urls(xml):
+              root = ET.fromstring(xml)
+              return {
+                  x.text.strip()
+                  for x in root.findall("s:url/s:loc", namespace)
+                  if x.text and urlsplit(x.text.strip()).netloc == host
+              }
+
+          def git(*args):
+              return subprocess.check_output(
+                  ["git", *args], text=True
+              )
+
+          with open("sitemap.xml", encoding="utf-8") as f:
+              current = sitemap_urls(f.read())
+
+          urls = current.copy()
+
+          if os.environ["GITHUB_EVENT_NAME"] == "workflow_run":
+              with open(os.environ["GITHUB_EVENT_PATH"]) as f:
+                  run = json.load(f)["workflow_run"]
+
+              repo = os.environ["GITHUB_REPOSITORY"]
+              workflow_id = run["workflow_id"]
+
+              endpoint = (
+                  f"repos/{repo}/actions/workflows/{workflow_id}/runs"
+                  "?branch=main&status=success&per_page=100"
+              )
+
+              runs = json.loads(subprocess.check_output(
+                  ["gh", "api", endpoint], text=True
+              ))["workflow_runs"]
+
+              previous = [
+                  r for r in runs
+                  if r["run_number"] < run["run_number"]
+              ]
+
+              if not previous:
+                  print("No previous deployment. Run manually first.")
+                  raise SystemExit(0)
+
+              base = max(previous, key=lambda r: r["run_number"])["head_sha"]
+
+              changed = set(
+                  git("diff", "--name-only", "--no-renames",
+                      base, "HEAD").splitlines()
+              )
+
+              old = sitemap_urls(git("show", f"{base}:sitemap.xml"))
+              urls = current.symmetric_difference(old)
+
+              for url in current:
+                  path = urlsplit(url).path.strip("/")
+                  candidates = (
+                      {path, path + ".html", path + "/index.html"}
+                      if path else {"index.html"}
+                  )
+                  if changed.intersection(candidates):
+                      urls.add(url)
+
+          if not urls:
+              print("No changed page URLs to submit.")
+              raise SystemExit(0)
+
+          key_location = f"https://{host}/{key}.txt"
+
+          with urllib.request.urlopen(key_location, timeout=30) as r:
+              if r.read().decode("utf-8").strip() != key:
+                  raise RuntimeError("IndexNow key verification failed")
+
+          payload = {
+              "host": host,
+              "key": key,
+              "keyLocation": key_location,
+              "urlList": sorted(urls)
+          }
+
+          print("URLs being submitted:")
+          for url in sorted(urls):
+              print(url)
+
+          request = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST"
+          )
+
+          try:
+              with urllib.request.urlopen(request, timeout=60) as response:
+                  print("IndexNow HTTP status:", response.status)
+                  print("URLs submitted:", len(urls))
+                  if response.status not in (200, 202):
+                      raise RuntimeError("Unexpected IndexNow response")
+          except urllib.error.HTTPError as error:
+              print("IndexNow error:", error.code)
+              print(error.read().decode("utf-8"))
+              raise
+          PY
