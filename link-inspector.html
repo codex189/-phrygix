@@ -63,7 +63,7 @@ body{background:var(--bg);overflow-x:hidden}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap nav"><a aria-label="PHRYGIX home" class="brand" href="/" ><img src="/favicon.svg" width="45" height="45" alt=""><span>PHRYGIX</span></a><nav class="navlinks" aria-label="Main navigation"><a href="index.html#tools">All tools</a><a href="index.html#about">About</a><a class="pill" href="index.html">← Home</a></nav></div></header>
+<header class="top"><div class="wrap nav"><a aria-label="PHRYGIX home" class="brand" href="/" ><img src="/favicon.svg" width="45" height="45" alt=""><span>PHRYGIX</span></a><nav class="navlinks" aria-label="Main navigation"><a href="/#tools">All tools</a><a href="/#about">About</a><a class="pill" href="/">← Home</a></nav></div></header>
 <main class="wrap">
 <section class="hero"><div class="eyebrow">03 / Privacy toolkit / Local processing</div><h1>Free Link Checker Online — Inspect URLs Before Clicking</h1><p>Unwrap common tracking links, decode embedded destinations and strip unnecessary tracking parameters — without sending your URL to our server.</p></section>
 
@@ -168,5 +168,5 @@ $('copy').addEventListener('click',()=>{if(last)copyText(last.url)});
 $('copyChain').addEventListener('click',()=>{if(last)copyText(last.trace.map(x=>x.label+'\n'+x.value).join('\n\n'))});
 $('openDestination').addEventListener('click',()=>{if(!last)return;const u=parsed(last.url);if(!u)return; if(confirm('Open external destination?\n\n'+u.hostname+'\n\nPHRYGIX has not checked this website for malware or phishing.')){window.open(u.href,'_blank','noopener,noreferrer')}});
 </script>
-<nav aria-label="PHRYGIX information pages" style="display:flex;justify-content:center;flex-wrap:wrap;gap:20px;padding:22px;font:12px sans-serif;border-top:1px solid #253245;background:#090e16"><a href="about.html" style="color:#7bdcda">About</a><a href="faq.html" style="color:#7bdcda">FAQ</a><a href="terms.html" style="color:#7bdcda">Terms &amp; Conditions</a></nav><script data-cfasync="false" src="https://bauval.org/14/274696ce23ff0b21915e81e39578adff"></script>
+<nav aria-label="PHRYGIX information pages" style="display:flex;justify-content:center;flex-wrap:wrap;gap:20px;padding:22px;font:12px sans-serif;border-top:1px solid #253245;background:#090e16"><a href="/about" style="color:#7bdcda">About</a><a href="/faq" style="color:#7bdcda">FAQ</a><a href="/terms" style="color:#7bdcda">Terms &amp; Conditions</a></nav><script data-cfasync="false" src="https://bauval.org/14/274696ce23ff0b21915e81e39578adff"></script>
 </body></html>
